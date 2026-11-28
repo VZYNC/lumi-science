@@ -1,0 +1,5 @@
+.git
+node_modules
+.lumi-audio-build
+tmp
+*.pdf

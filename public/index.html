@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ta">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#112a23">
+  <meta name="description" content="Explore everyday science aloud in Tamil or English with Lumi.">
+  <title>Lumi</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.mjs"></script>
+</head>
+<body>
+  <header class="site-header" id="top">
+    <div class="wrap top">
+      <a class="brand" href="#top" lang="en"><span class="brand-mark" aria-hidden="true">✦</span> Lumi</a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#library" data-copy="navLibrary"></a>
+        <a href="#how" data-copy="navHow"></a>
+        <a href="#studio" data-copy="navStudio"></a>
+      </nav>
+      <div class="languages" role="group" aria-label="Language">
+        <button type="button" lang="ta" data-lang="ta" aria-pressed="true">தமிழ்</button>
+        <button type="button" lang="en" data-lang="en" aria-pressed="false">English</button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-inner wrap">
+        <div class="hero-copy">
+          <p class="eyebrow" data-copy="heroCategory"></p>
+          <h1 id="hero-title" data-copy="heroTitle">Talk through everyday science.</h1>
+          <p class="hero-lede" data-copy="heroBody"></p>
+          <div class="hero-actions">
+            <a class="primary-link" href="#studio" data-copy="heroStart"></a>
+            <a class="inline-link" href="#library" data-copy="heroBrowse"></a>
+          </div>
+          <p class="hero-note" data-copy="heroNote"></p>
+        </div>
+        <div class="hero-media" aria-hidden="true">
+          <div class="photo-caption"><span class="caption-mark">✦</span><span data-copy="heroCaption"></span></div>
+        </div>
+      </div>
+    </section>
+    <section id="library" class="library wrap" aria-labelledby="library-title">
+      <div class="section-head">
+        <div><p class="eyebrow" data-copy="libraryLabel"></p><h2 id="library-title" data-copy="libraryTitle"></h2></div>
+        <p id="progress" class="progress" aria-live="polite"></p>
+      </div>
+      <div id="topics" class="topics"></div>
+    </section>
+    <section id="studio" class="studio" aria-labelledby="title">
+      <div class="wrap studio-grid">
+        <div class="studio-intro">
+          <p class="eyebrow" data-copy="studioLabel"></p>
+          <h2 id="title" tabindex="-1">ஆவியாதல்</h2>
+          <p id="subtitle" class="subtitle">தண்ணீர் எங்கே போகுது?</p>
+          <ol class="steps" aria-label="Lesson steps">
+            <li aria-current="step">யோசி</li><li>விளக்கு</li><li>முயற்சி செய்</li>
+          </ol>
+          <p class="studio-note" data-copy="studioNote"></p>
+        </div>
+        <div class="lesson" id="lesson-panel">
+          <div class="lesson-header">
+            <span class="voice-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+            <strong data-copy="panelLabel"></strong>
+            <span id="engine-status" class="engine-status" role="status"></span>
+          </div>
+          <p id="engine-note" class="engine-note"></p>
+          <div id="engine-actions" class="controls engine-actions" hidden>
+            <button type="button" id="retry-whisper" class="secondary"></button>
+            <button type="button" id="enable-browser" class="secondary"></button>
+          </div>
+          <p id="prompt" class="prompt" aria-live="polite"></p>
+          <p id="heard" class="heard" hidden><span id="heard-label">நீ சொன்னது</span> <q id="transcript" dir="auto"></q></p>
+          <div class="lesson-result"><p id="result" class="result" hidden></p><p id="takeaway" class="takeaway" hidden></p></div>
+          <p id="status" class="status" role="status"></p>
+          <form id="transcript-review" class="transcript-review" hidden>
+            <label for="review-text" id="review-label"></label>
+            <p id="review-note"></p>
+            <input id="review-text" aria-describedby="review-note" maxlength="500" dir="auto" required>
+            <audio id="review-audio" controls preload="none" hidden></audio>
+            <div class="controls">
+              <button type="submit" id="confirm-transcript" class="mic"></button>
+              <button type="button" id="redo-transcript" class="secondary"></button>
+            </div>
+          </form>
+          <div class="controls">
+            <button type="button" id="mic" class="mic">பேசலாம்</button>
+            <button type="button" id="replay" class="secondary" hidden>மீண்டும் கேள்</button>
+            <button type="button" id="hint" class="secondary" hidden>குறிப்பு</button>
+            <button type="button" id="restart" class="secondary" hidden>மீண்டும் தொடங்கு</button>
+          </div>
+          <details id="typing" hidden>
+            <summary id="type-label">தட்டச்சு செய்து பதில் சொல்</summary>
+            <form id="answer-form"><input id="answer" aria-label="உன் பதில்" maxlength="240" dir="auto" required><button type="submit" class="secondary" id="send">அனுப்பு</button></form>
+          </details>
+        </div>
+      </div>
+    </section>
+    <section id="how" class="how wrap" aria-labelledby="how-title">
+      <div class="section-head">
+        <div><p class="eyebrow" data-copy="howLabel"></p><h2 id="how-title" data-copy="howTitle"></h2></div>
+      </div>
+      <ol class="how-grid">
+        <li><h3 data-copy="howFirst"></h3><p data-copy="howFirstBody"></p></li>
+        <li><h3 data-copy="howSecond"></h3><p data-copy="howSecondBody"></p></li>
+        <li><h3 data-copy="howThird"></h3><p data-copy="howThirdBody"></p></li>
+      </ol>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <a class="brand" href="#top" lang="en"><span class="brand-mark" aria-hidden="true">✦</span> Lumi</a>
+      <p id="footnote"></p>
+      <a href="#library" data-copy="navLibrary"></a>
+    </div>
+  </footer>
+</body>
+</html>
